@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>📚 Student Performance Dashboard</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>📚 Student Performance Dashboard</h1>
+    <p>Source: Kaggle — Students Performance in Exams &nbsp;|&nbsp; 1000 students</p>
+    <a class="badge" href="https://www.kaggle.com/datasets/spscientist/students-performance-in-exams" target="_blank">
+      📊 View Dataset on Kaggle
+    </a>
+  </header>
+
+  <div class="container">
+
+    <!-- KPI CARDS -->
+    <div class="kpi-row">
+      <div class="kpi" style="--c:#4f46e5;">
+        <div class="kpi-icon">👨‍🎓</div>
+        <div class="kpi-label">Total Students</div>
+        <div class="kpi-value">1000</div>
+        <div class="kpi-sub">From Kaggle dataset</div>
+      </div>
+      <div class="kpi" style="--c:#06b6d4;">
+        <div class="kpi-icon">📐</div>
+        <div class="kpi-label">Math Average</div>
+        <div class="kpi-value">66.1</div>
+        <div class="kpi-sub">out of 100</div>
+      </div>
+      <div class="kpi" style="--c:#10b981;">
+        <div class="kpi-icon">📖</div>
+        <div class="kpi-label">Reading Average</div>
+        <div class="kpi-value">69.2</div>
+        <div class="kpi-sub">out of 100</div>
+      </div>
+      <div class="kpi" style="--c:#f59e0b;">
+        <div class="kpi-icon">✍️</div>
+        <div class="kpi-label">Writing Average</div>
+        <div class="kpi-value">68.1</div>
+        <div class="kpi-sub">out of 100</div>
+      </div>
+    </div>
+
+    <!-- CHART 1: Bar Chart - Gender wise subject average -->
+    <div class="card">
+      <div class="card-title">📊 Subject-wise Average — Male vs Female</div>
+      <div class="card-sub">Real Kaggle data · 1000 students · Math, Reading, Writing scores</div>
+      <div class="chart-wrap" style="height:280px;">
+        <canvas id="genderChart"></canvas>
+      </div>
+    </div>
+
+    <!-- CHART 2 + 3 side by side -->
+    <div class="two-col">
+
+      <!-- Donut - Grade Distribution -->
+      <div class="card">
+        <div class="card-title">🍩 Grade Distribution</div>
+        <div class="card-sub">Based on average of 3 subjects</div>
+        <div class="legend" id="gradeLegend"></div>
+        <div class="chart-wrap" style="height:220px;">
+          <canvas id="gradeChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Bar - Test Prep Impact -->
+      <div class="card">
+        <div class="card-title">📈 Test Prep Course Impact</div>
+        <div class="card-sub">Completed vs Not completed — avg marks</div>
+        <div class="chart-wrap" style="height:260px;">
+          <canvas id="prepChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
